@@ -1,0 +1,13 @@
+# Phase 1 Evidence Recall only. Keep Kaggle's CUDA-enabled torch.
+# Do not install vLLM or Llama weights: only the Llama tokenizer is needed.
+transformers==4.56.2
+FlagEmbedding==1.3.5
+nltk
+jieba
+rouge==1.0.1
+tqdm
+faiss-cpu
+gdown
+huggingface_hub
+pyyaml
+# numpy is recorded, not forcibly downgraded; upstream HiChunk requirements list numpy==1.26.4.

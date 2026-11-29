@@ -1,0 +1,34 @@
+# Secrets
+.env
+.env.*
+kaggle.json
+*token*
+*secret*
+
+# Benchmark data and derived artifacts
+dataset/
+data/
+*.zip
+*.jsonl
+*.pkl
+*.faiss
+*.index
+*.pt
+*.bin
+*.safetensors
+embeddings/
+models/
+cache/
+runs/
+results/
+outputs/
+logs/
+
+# Python / notebook runtime
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.DS_Store
+__MACOSX/
+._*

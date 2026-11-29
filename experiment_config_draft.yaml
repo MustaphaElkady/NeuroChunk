@@ -1,0 +1,227 @@
+project:
+  name: NeuroChunk
+  config_version: 0.2-phase1-kaggle
+  status: DRAFT_PHASE1_EXECUTION_CONFIG
+  purpose: Pre-register experiment constants and expose unresolved decisions before power simulation.
+provenance:
+  reference_paper: HiChunk
+  acl_identifier: 2026.acl-long.1372
+  acl_table: 3
+  arxiv_identifier: 2509.11552v3
+  arxiv_table: 4
+  reference_row_identifier: Llama 3.1 8B / FC200
+  reference_row_status: provisionally_identified_from_prior_source_check; verify exact row label in archived PDF
+    before freeze
+  published_evidence_recall_percent:
+    T1: 74.84
+    T2: 74.61
+  previous_values_rejected:
+    T1: 74.14
+    T2: 62.21
+  discrepancy_note: The previous T2 value differs by 12.40 pp. Keep an audit note explaining that 74.61 is the value
+    attributed to the FC200 row in ACL Table 3 / arXiv v3 Table 4. Do not silently overwrite historical reports.
+  reference_freeze_status: PROVISIONAL_UNTIL_ARCHIVED_ROW_CAPTURED
+dataset:
+  name: HiCBench
+  expected_documents: 130
+  expected_questions:
+    T1: 659
+    T2: 541
+  data_archive_sha256: null
+  status: expected counts from reference; must pass strict data audit before retrieval
+  required_checks:
+  - document IDs and QA linkage
+  - T1/T2 task labels are explicit and source-grounded
+  - evidence strings align with source documents
+  - no duplicate or missing QA records
+  expected_total_questions: 1200
+  minimum_archive_size_bytes: 100000
+baseline_reproduction:
+  chunking_method: FC200
+  chunk_size: 200
+  chunk_size_unit: word-like units from the inspected HiChunk splitter path; not Llama tokenizer tokens
+  embedding_model: BAAI/bge-m3
+  embedding_revision: null
+  retriever: FAISS IndexFlatIP
+  retrieval_top_k: 128
+  response_model_tokenizer: meta-llama/Llama-3.1-8B-Instruct
+  context_budget_tokens: 4096
+  metric: official Evidence Recall
+  generation_required_for_primary_metric: false
+  faiss_backend: faiss-cpu (runtime version recorded; CPU/GPU parity remains open)
+  faiss_backend_parity_required: true
+  git_commit: null
+  status: PARTIALLY_SPECIFIED
+  source_repository: https://github.com/TencentCloudADP/hichunk.git
+  tokenizer_revision: null
+proposed_chunking_system:
+  minimum_sentences_per_chunk: 1
+  maximum_chunk_tokens: 512
+  overlap_tokens: 0
+  retrieval_top_k: 10
+  retrieved_context_budget_tokens: 4096
+  lookahead: null
+  tokenizer: null
+  status: PROPOSED_VALUES_FROM_DRAFT; tokenizer and lookahead unresolved
+research_questions:
+  primary_task: T1
+  primary_endpoint: Evidence Recall
+  primary_comparison: stateful_ALIF_vs_stateful_GRU
+  minimum_practical_effect_pp: 2.0
+  equivalence_margin_pp: 1.0
+  hypotheses:
+    H1: ALIF + readout exceeds GRU + readout on T1 by at least 2.0 pp.
+    H2: Stateful exceeds reset within each recurrent model.
+    H3: ALIF exceeds LIF on Boundary F1 on held-out WikiSection.
+    H4: Spiking and continuous ALIF are practically equivalent within +/-1.0 pp in the coupled-cell comparison.
+    H5: ALIF exceeds semantic-shift by at least 2.0 pp on T1.
+    H6: ALIF is compared with a length-distribution-matched control; this comparison alone does not establish a
+      pure boundary-position effect.
+models:
+  shared:
+    hidden_units: 64
+    readout: one-layer MLP
+    loss: BCEWithLogitsLoss
+    positive_class_weighting: true
+    optimizer: AdamW
+    early_stopping_patience: 7
+    number_of_seeds: 5
+    seed_values: null
+  GRU:
+    layers: null
+    dropout: null
+    stateful_mode:
+    - stateful
+    - reset
+    initialization: null
+  LIF:
+    time_constant_range: null
+    threshold: null
+    reset_rule: null
+    initialization: null
+  ALIF:
+    time_constant_range: null
+    threshold: null
+    adaptation_parameters: null
+    reset_rule: null
+    state_update_order: null
+    initialization: null
+    stateful_mode:
+    - stateful
+    - reset
+  continuous_ALIF:
+    definition: null
+    coupling_to_spiking_ALIF: must document which equations, readout paths, recurrence and reset/adaptation components
+      change
+    claim_limit: A difference supports a statement about the coupled-cell signal substitution only; it does not
+      isolate spike events as the sole cause.
+  unresolved_training_constants:
+  - learning_rate
+  - weight_decay
+  - batch_size
+  - maximum_epochs
+  - scheduler
+  - gradient_clipping
+  - dropout
+  - pos_weight_calculation
+  - seed_values
+  - GRU initialization
+  - LIF and ALIF equations and parameter ranges
+  - readout input/output dimensions
+training_protocol:
+  number_of_seeds: 5
+  early_stopping_patience: 7
+  loss: BCEWithLogitsLoss
+  optimizer: AdamW
+  hidden_units: 64
+  readout: one-layer MLP
+  status: INCOMPLETE_REFERENCED_APPENDIX_MISSING
+chunking_policy:
+  minimum_sentences: 1
+  maximum_tokens: 512
+  overlap: 0
+  retrieval_top_k: 10
+  context_budget_tokens: 4096
+  status: PROPOSED_NOT_FROZEN
+controls:
+  semantic_shift:
+    status: required
+    operational_definition: null
+  length_distribution_matched:
+    status: required_but_design_not_frozen
+    matching_variables:
+    - chunk_length_distribution
+    construction_method: null
+    interpretation_limit: Do not claim pure boundary-position isolation unless chunk content is held constant or
+      a stronger matched construction is implemented.
+  memory_ablation:
+    status: required
+    conditions:
+    - stateful
+    - reset
+  temporal_state_ablation:
+    status: required
+    operational_definition: null
+statistics:
+  primary_endpoint: T1 Evidence Recall
+  effect_definition: mean_question_score(ALIF) - mean_question_score(GRU), in percentage points
+  minimum_practical_effect_pp: 2.0
+  confidence_interval: 0.95
+  bootstrap:
+    method: paired_cluster_bootstrap
+    cluster_unit: document_id
+    replicates: 10000
+    resample_all_questions_within_selected_document: true
+  power_target: 0.8
+  mde_rule: If MDE at 80% power exceeds 2.0 pp, classify the study as underpowered for the pre-specified practical
+    effect; do not interpret a non-significant result as evidence of no benefit.
+  decision_rules:
+    support_practical_gain: 95% CI lower bound > +2.0 pp
+    exclude_gain_at_least_delta: 95% CI upper bound < +2.0 pp
+    inconclusive_for_delta: 95% CI includes +2.0 pp
+    practical_equivalence: 95% CI entirely within [-1.0, +1.0] pp
+    wide_ci_crossing_zero: inconclusive_direction
+  seed_aggregation_rule: null
+  multiple_comparison_policy: null
+  power_simulation_inputs_unresolved:
+  - document-level paired variance or pilot estimates
+  - within-document question correlation
+  - paired correlation between model outcomes
+  - seed aggregation strategy
+  - missing-data policy
+phase_gates:
+  phase1_to_phase2:
+  - data integrity passes
+  - FC200 retrieval parity is 0.00 pp under the defined parity comparison
+  - reference discrepancy and exact table row are documented
+  - reproduction difference <= 2.0 pp or external reproduction claim is suspended
+  phase2_to_phase3:
+  - semantic-shift and GRU operate on WikiSection
+  - Boundary F1 > 0.5 for both
+  phase3_to_phase4:
+  - ALIF and GRU operate on HiCBench
+  - delta remains 2.0 pp
+  - primary endpoint and analysis remain unchanged
+freeze_blockers:
+- Archive the exact ACL/arXiv table row and confirm the row label and metric columns.
+- Recover the missing appendix referenced by training protocol, equations, initialization and power simulation.
+- Set exact five seed values.
+- Specify learning rate, weight decay, batch size, maximum epochs, scheduler and gradient clipping.
+- Specify complete GRU/LIF/ALIF equations and parameter ranges.
+- Define the semantic-shift and length-distribution-matched controls operationally.
+- Specify seed aggregation and multiplicity handling.
+- Estimate paired cluster variance and within-document correlation for power simulation.
+- Specify tokenizer and lookahead for the proposed chunker.
+reproduction_decision_rules:
+  numeric_match_tolerance_pp: 0.01
+  within_tolerance_pp: 1.0
+  investigation_upper_pp: 2.0
+  provenance: Operational project thresholds; not paper-reported thresholds.
+kaggle_phase1:
+  run_full_evaluation_default: false
+  smoke_test: one T1 and one T2 question
+  retrieval_batch_size: 64
+  faiss_backend: faiss-cpu
+  bge_revision_policy: resolve model commit and download snapshot; pass local snapshot path to upstream scripts
+  llama_tokenizer_revision_policy: resolve model commit and pass revision to AutoTokenizer
+  git_commit_policy: record exact cloned HEAD; PINNED_COMMIT remains None until first verified checkout
