@@ -1,0 +1,23 @@
+# Decisions Log
+
+- 2026-11-30: Preserve the existing Seed 0 / Epoch 5 ALIF, LIF, and GRU checkpoints; Phase 0/1 performs no training.
+- 2026-11-30: Reconstruct ALIF/LIF/GRU inference classes from Notebook cell 88 and verify checkpoint compatibility with `strict=True`.
+- 2026-11-30: Use the notebook's pinned checkpoint dataset revision `79ac902aaffc3680744c865c691abb41efba67ac`; do not silently use `main` or another revision.
+- 2026-11-30: Use BGE-M3 revision `5617a9f61b028005a4858fdac845db406aefb181`, recorded in the archived FC200 run manifest. The local snapshot still requires verification.
+- 2026-11-30: Require train calibration records to explicitly contain `split=train`, `seed=0`, `epoch=5`, threshold, and exact checkpoint/train/embedding-manifest SHA256 links.
+- 2026-11-30: Validate that ALIF and LIF configurations match except `adaptation_gain`, which must be 0.15 and 0.0 respectively; validate full GRU hidden size 64 and shared train/embedding provenance.
+- 2026-11-30: GRU Epoch 5 is expected inside the reviewed ZIP member `neurochunk_experiments/gru_full_train_seed0_epoch05.pt`; extract only that member as a derived copy if necessary.
+- 2026-11-30: Keep `gru_boundary_train_pilot_v1.pt` and its calibration separate from full-model checkpoints; pilot artifacts cannot replace the full GRU.
+- 2026-11-30: Use the uploaded `src.zip` as the actual Mini-RAG source. The separately uploaded `mini-rag.zip` is an empty placeholder.
+- 2026-11-30: Do not copy Mini-RAG `.env`, bytecode caches, or editor files. The `.env` was detected but its values were not read or reproduced.
+- 2026-11-30: Adopt Mini-RAG's composition-root/controller/provider separation, but keep database, API, and LLM generation dependencies out of the Phase 0/1 research core.
+- 2026-11-30: Create an isolated Conda environment named `neurochunk`, Python 3.11.11, PyTorch 2.5.1 + CUDA 12.1 runtime. Pin NumPy 1.26.4 for the PyTorch 2.5.1 NumPy 1.x ABI compatibility; keep the archived FC200 environment provenance separate.
+- 2026-11-30: Phase 0 must be executed on the user's local WSL workstation to validate the RTX 3050. The assistant build container is CPU-only and cannot establish the user's hardware status.
+- 2026-11-30: Do not download BGE-M3 during Phase 0/1. Inspect an existing local snapshot and verify the recorded revision.
+- 2026-11-30: HiCBench is excluded from Phase 0/1 because no raw HiCBench source archive is present in the supplied files.
+- 2026-11-30: The Hugging Face remote tree could not be inspected from the build container because DNS resolution for `huggingface.co` failed. A pinned inventory script is included for execution on the workstation.
+- 2026-12-01: Harden BGE-M3 validation: verify the pinned XLM-R config, tokenizer, real weight-file metadata, index/shard references, expected tensor shapes, exact Hugging Face cache commit path, and SHA256-named weight blobs. A copied directory name is not revision proof.
+- 2026-12-01: Compare all six required local checkpoint-source files with inventory download SHA256 values and LFS SHA256 values where available; do not rely on the remote inventory status alone.
+- 2026-12-01: Preserve the user's WSL Phase 0/1 reports as workstation evidence, and separately record package tests/audits from the CPU build container. Never conflate the two execution environments.
+- 2026-12-01: Keep Phase 1 INCOMPLETE while the exact BGE-M3 snapshot is missing or its revision/content provenance is unverified. No training, automatic model download, or Phase 2 inference is authorized by this hardening pass.
+- 2026-12-01: Treat strict checkpoint loading as state-dictionary compatibility evidence, not as complete proof of mathematical equivalence to the original training implementation.

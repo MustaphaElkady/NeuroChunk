@@ -1,0 +1,8 @@
+# Phase 0/1 Python tooling. Install PyTorch through environment.yml so the
+# CUDA 12.1 build is selected explicitly rather than replaced by a CPU wheel.
+PyYAML==6.0.3
+psutil==6.1.1
+pytest==8.3.4
+huggingface-hub==0.36.2
+
+safetensors==0.6.2

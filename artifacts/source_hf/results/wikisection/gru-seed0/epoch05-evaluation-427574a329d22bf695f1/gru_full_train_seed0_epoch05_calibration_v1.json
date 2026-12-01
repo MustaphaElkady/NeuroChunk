@@ -1,0 +1,19 @@
+{
+  "inputs": {
+    "checkpoint_sha256": "4e72fb0cbc977aa45ae4bbd7e7ea2c8bceb1c9f971fd199f6490dea804744501",
+    "embedding_manifest_sha256": "b457662bdd1193d8c06542b2073c9996ed7a7c2cf46c245931ea3ef840a3febf",
+    "train_sha256": "bafca27fed64ab697a73485638bed9f0bc063341c83978b738db3ea574ff3ed1"
+  },
+  "split": "train",
+  "epoch": 5,
+  "seed": 0,
+  "documents": 16192,
+  "transitions": 330281,
+  "gold_boundaries": 96179,
+  "decision": "sigmoid(logit) >= threshold",
+  "selection": "maximum pooled training F1; highest threshold on ties",
+  "threshold": 0.5778976082801819,
+  "precision": 0.7856210801027066,
+  "recall": 0.776219341020389,
+  "calibration_micro_f1": 0.7808919129529778
+}

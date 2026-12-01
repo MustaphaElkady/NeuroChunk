@@ -1,0 +1,192 @@
+{
+  "status": "ANALYSIS_COMPLETED",
+  "source": "reports/full_dataset_preview_v1",
+  "question_files_found": 1200,
+  "valid_question_records": 1200,
+  "expected_question_count": 1200,
+  "missing_question_ids": [],
+  "unexpected_question_ids": [],
+  "malformed_records": [],
+  "contiguous_ids_from_zero": true,
+  "models": {
+    "alif": {
+      "questions_loaded": 1200,
+      "mean_evidence_recall_pct": 64.43071798380582,
+      "median_evidence_recall_pct": 73.19411328221618,
+      "stddev_evidence_recall_pct_population": 35.082138932465966,
+      "p10_evidence_recall_pct": 1.1284577219860652,
+      "p25_evidence_recall_pct": 38.1718709803767,
+      "p75_evidence_recall_pct": 100.0,
+      "p90_evidence_recall_pct": 100.0,
+      "min_evidence_recall_pct": 0.0,
+      "max_evidence_recall_pct": 100.0,
+      "zero_recall_questions": 112,
+      "all_evidence_recalled_questions": 346,
+      "all_evidence_recalled_rate_pct": 28.833333333333332,
+      "empty_normalized_evidence_instances": 108,
+      "questions_with_one_or_more_empty_normalized_evidences": 30,
+      "total_evidences_field_sum": 24562,
+      "matched_evidences_field_sum": 15445,
+      "mean_context_tokens": 4078.85,
+      "max_context_tokens": 4096,
+      "summary_json_mean_pct": 64.4307179838058,
+      "mean_matches_summary_within_1e-6": true,
+      "summary_json_all_recalled": 346,
+      "all_recalled_count_matches_summary": true
+    },
+    "lif": {
+      "questions_loaded": 1200,
+      "mean_evidence_recall_pct": 60.222543950655094,
+      "median_evidence_recall_pct": 69.84370931241305,
+      "stddev_evidence_recall_pct_population": 37.45726200703242,
+      "p10_evidence_recall_pct": 0.0,
+      "p25_evidence_recall_pct": 27.313769751693002,
+      "p75_evidence_recall_pct": 100.0,
+      "p90_evidence_recall_pct": 100.0,
+      "min_evidence_recall_pct": 0.0,
+      "max_evidence_recall_pct": 100.0,
+      "zero_recall_questions": 168,
+      "all_evidence_recalled_questions": 325,
+      "all_evidence_recalled_rate_pct": 27.083333333333332,
+      "empty_normalized_evidence_instances": 108,
+      "questions_with_one_or_more_empty_normalized_evidences": 30,
+      "total_evidences_field_sum": 24562,
+      "matched_evidences_field_sum": 14949,
+      "mean_context_tokens": 4076.4016666666666,
+      "max_context_tokens": 4096,
+      "summary_json_mean_pct": 60.222543950655016,
+      "mean_matches_summary_within_1e-6": true,
+      "summary_json_all_recalled": 325,
+      "all_recalled_count_matches_summary": true
+    },
+    "gru": {
+      "questions_loaded": 1200,
+      "mean_evidence_recall_pct": 50.10400695118368,
+      "median_evidence_recall_pct": 51.82949017099099,
+      "stddev_evidence_recall_pct_population": 41.229446127254995,
+      "p10_evidence_recall_pct": 0.0,
+      "p25_evidence_recall_pct": 0.0,
+      "p75_evidence_recall_pct": 100.0,
+      "p90_evidence_recall_pct": 100.0,
+      "min_evidence_recall_pct": 0.0,
+      "max_evidence_recall_pct": 100.0,
+      "zero_recall_questions": 314,
+      "all_evidence_recalled_questions": 301,
+      "all_evidence_recalled_rate_pct": 25.083333333333336,
+      "empty_normalized_evidence_instances": 108,
+      "questions_with_one_or_more_empty_normalized_evidences": 30,
+      "total_evidences_field_sum": 24562,
+      "matched_evidences_field_sum": 12239,
+      "mean_context_tokens": 4065.5066666666667,
+      "max_context_tokens": 4096,
+      "summary_json_mean_pct": 50.104006951183656,
+      "mean_matches_summary_within_1e-6": true,
+      "summary_json_all_recalled": 301,
+      "all_recalled_count_matches_summary": true
+    }
+  },
+  "paired_comparisons": {
+    "alif_vs_lif": {
+      "all_questions": {
+        "left_minus_right_mean_pct_points": 4.208174033150732,
+        "left_minus_right_median_pct_points": 0.0,
+        "left_wins": 433,
+        "ties": 431,
+        "right_wins": 336,
+        "n_questions": 1200,
+        "paired_bootstrap_95pct_ci": {
+          "lower_95_pct_points": 2.2288286247658298,
+          "upper_95_pct_points": 6.09790433441439,
+          "replicates": 3000,
+          "method": "paired-question percentile bootstrap; deterministic seed"
+        }
+      },
+      "excluding_questions_with_empty_normalized_evidence": {
+        "left_minus_right_mean_pct_points": 4.385885654657951,
+        "left_minus_right_median_pct_points": 0.0,
+        "left_wins": 420,
+        "ties": 425,
+        "right_wins": 325,
+        "n_questions": 1170,
+        "paired_bootstrap_95pct_ci": {
+          "lower_95_pct_points": 2.353066688859589,
+          "upper_95_pct_points": 6.298076719403078,
+          "replicates": 3000,
+          "method": "paired-question percentile bootstrap; deterministic seed"
+        }
+      }
+    },
+    "alif_vs_gru": {
+      "all_questions": {
+        "left_minus_right_mean_pct_points": 14.32671103262215,
+        "left_minus_right_median_pct_points": 0.0,
+        "left_wins": 537,
+        "ties": 322,
+        "right_wins": 341,
+        "n_questions": 1200,
+        "paired_bootstrap_95pct_ci": {
+          "lower_95_pct_points": 11.759828605450755,
+          "upper_95_pct_points": 16.940409658743864,
+          "replicates": 3000,
+          "method": "paired-question percentile bootstrap; deterministic seed"
+        }
+      },
+      "excluding_questions_with_empty_normalized_evidence": {
+        "left_minus_right_mean_pct_points": 14.426527777288422,
+        "left_minus_right_median_pct_points": 0.0,
+        "left_wins": 520,
+        "ties": 318,
+        "right_wins": 332,
+        "n_questions": 1170,
+        "paired_bootstrap_95pct_ci": {
+          "lower_95_pct_points": 11.656889404192565,
+          "upper_95_pct_points": 17.1263965388281,
+          "replicates": 3000,
+          "method": "paired-question percentile bootstrap; deterministic seed"
+        }
+      }
+    },
+    "lif_vs_gru": {
+      "all_questions": {
+        "left_minus_right_mean_pct_points": 10.118536999471418,
+        "left_minus_right_median_pct_points": 0.0,
+        "left_wins": 462,
+        "ties": 408,
+        "right_wins": 330,
+        "n_questions": 1200,
+        "paired_bootstrap_95pct_ci": {
+          "lower_95_pct_points": 7.547133721411646,
+          "upper_95_pct_points": 12.600791796879303,
+          "replicates": 3000,
+          "method": "paired-question percentile bootstrap; deterministic seed"
+        }
+      },
+      "excluding_questions_with_empty_normalized_evidence": {
+        "left_minus_right_mean_pct_points": 10.040642122630471,
+        "left_minus_right_median_pct_points": 0.0,
+        "left_wins": 446,
+        "ties": 403,
+        "right_wins": 321,
+        "n_questions": 1170,
+        "paired_bootstrap_95pct_ci": {
+          "lower_95_pct_points": 7.5535531230205635,
+          "upper_95_pct_points": 12.597684686490114,
+          "replicates": 3000,
+          "method": "paired-question percentile bootstrap; deterministic seed"
+        }
+      }
+    }
+  },
+  "outputs": {
+    "analysis_summary": "reports/full_dataset_preview_v1/analysis/analysis_summary.json",
+    "per_question_comparison": "reports/full_dataset_preview_v1/analysis/per_question_comparison.csv",
+    "worst_50_questions": "reports/full_dataset_preview_v1/analysis/worst_50_questions.csv"
+  },
+  "interpretation_notes": [
+    "This script analyzes saved preview outputs only; it does not run inference or modify source results.",
+    "Paired comparisons use the same question IDs for both models.",
+    "The clean-subset sensitivity analysis excludes a question if either compared model reports one or more empty normalized evidences.",
+    "Bootstrap confidence intervals quantify question-level sampling uncertainty under the observed preview metric; they do not resolve dataset provenance or benchmark-protocol limitations.",
+    "Do not interpret these preview metrics as official benchmark results until the original notebook and provenance reviews are complete."
+  ]
+}

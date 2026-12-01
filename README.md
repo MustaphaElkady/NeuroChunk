@@ -1,64 +1,203 @@
 # NeuroChunk
 
-**Research status:** Phase 1 FC200 baseline reproduction scaffold. This repository is not yet a validated FC200 reproduction and does not yet contain the ALIF/GRU training experiments.
+**Reproducible temporal-neural semantic chunking research framework**
 
-## Scope
+NeuroChunk studies document segmentation with recurrent neural boundary models
+(ALIF, LIF, and GRU), followed by source-preserving chunk construction and
+retrieval experiments. The repository separates model inference, chunking
+policy, retrieval, and evaluation so that predictions remain auditable and
+scientific decisions are not hidden inside one pipeline.
 
-Phase 1 reproduces the retrieval/evidence-recall path used by HiChunk on HiCBench:
+> **Current release:** Phase 0/1 artifact verification is recorded as passed on
+> the user's WSL workstation. Phase 2 inference/chunking/retrieval tools are
+> included as smoke tests and engineering previews. The full-dataset preview is
+> **not an FC200 benchmark implementation** and always remains
+> `benchmark_eligible: false`.
 
-1. FC200 chunk construction (200 word-like units in the inspected upstream splitter path).
-2. BGE-M3 passage embeddings.
-3. FAISS retrieval (top-k = 128 in the current baseline configuration).
-4. HiChunk's 4096-token context construction using the Llama 3.1 8B tokenizer.
-5. Official Evidence Recall scoring.
+## Project status
 
-The notebook does **not** train ALIF, LIF, or GRU models and does **not** generate answers with Llama. The Llama model is used as a tokenizer for context budgeting only.
+| Area | Status | Notes |
+|---|---|---|
+| Phase 0 — environment audit | Recorded | WSL2 / Ubuntu; RTX 3050 Laptop GPU detected in the workstation report |
+| Phase 1 — artifact audit | **Passed on workstation** | ALIF/LIF/GRU Epoch-5 strict loading, linked train calibrations, shared provenance, pinned checkpoint revision, and BGE-M3 snapshot/blob verification |
+| Phase 2 — one-document inference | **Implemented** | Smoke test only; no boundary-quality claim |
+| Chunk construction | **Engineering preview** | Lossless raw boundary splits; no min/max policy or merge optimization |
+| One-document retrieval | **Engineering preview** | Diagnostic only |
+| Full-corpus preview | **Engineering preview** | Global retrieval + BGE-M3 context tokenizer; not FC200 parity |
+| Official FC200 comparison | **Not claimed** | Requires frozen per-document retrieval and Llama-tokenizer context packing |
+
+The Phase 0/1 status is summarized in [`reports/PHASE01_STATUS.md`](reports/PHASE01_STATUS.md).
+Machine-specific JSON reports and generated results are local-only and gitignored.
+
+## Scientific design
+
+- **Boundary models:** full Seed 0 / Epoch 5 ALIF, LIF, and GRU checkpoints.
+- **Embedding:** `BAAI/bge-m3`, revision
+  `5617a9f61b028005a4858fdac845db406aefb181`, CLS pooling, 1024 dimensions,
+  L2 normalization, float32.
+- **Input limit:** 512 tokens per line for BGE embedding. This is separate from
+  any retrieval context budget.
+- **Source units:** non-empty physical text lines defined by Python
+  `str.splitlines()` (Notebook cell 89). Original physical line numbers and
+  line contents are preserved.
+- **Boundary scores:** `sigmoid(logit)` followed by the saved train-calibrated
+  threshold for each model (Notebook cell 89). No test-set recalibration.
+- **Alignment:** `N` source lines produce exactly `N-1` boundary logits.
+- **State:** recurrent state resets at document boundaries.
+
+See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md),
+[`docs/EXPERIMENT_PROTOCOL.md`](docs/EXPERIMENT_PROTOCOL.md), and
+[`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md).
 
 ## Repository layout
 
-- `notebooks/` — Kaggle Phase 1 reproduction notebook.
-- `scripts/` — data preparation, retrieval audit, FC200 evaluation, environment capture, and reproduction gate.
-- `data_integrity/` — source-document linkage audit, separate from official scoring.
-- `configs/` — experiment configuration draft.
-- `tests/` — local unit and pipeline tests.
-- `docs/` — research scope and reproduction protocol.
-- `reports/` — sanitized audit summaries and known issues.
-- `manifests/` — file hashes and prior-run provenance.
-- `patches/` — experimental, unapplied FAISS patch proposal (not part of the baseline).
+```text
+configs/                  Local path/configuration template
+docs/                     Architecture, protocol, and phase documentation
+references/               Small, sanitized provenance manifests
+scripts/                  Environment, artifact, inference, chunk, retrieval CLIs
+src/neurochunk/           Model and artifact-audit modules
+tests/                    Deterministic unit/regression tests
+artifacts/                Local-only checkpoints, calibrations, model snapshots
+reports/                  Local-only audit and experiment outputs
+```
 
-## Current verified state
+## Environment setup
 
-- The supplied package contains 7 Python scripts, one shell runner, and 6 test modules.
-- Local test suite: **17 passed**.
-- The supplied HiCBench bundle prepares to 1,200 QA rows, 130 documents, 659 T1 and 541 T2.
-- The corrected source-integrity audit reports 24,454 non-empty evidence strings aligned to their linked source documents under non-destructive normalization; 108 evidence strings normalize to empty and are preserved as warnings.
-- A prior Kaggle retrieval run completed but its audit returned `REVIEW_REQUIRED`: 1,197/1,200 questions contain duplicate retrieved IDs. No invalid references were reported; index scope remained ambiguous, so the root cause is unresolved.
-- The prior FC200 smoke test did not complete because Hugging Face returned HTTP 403 for the gated Llama tokenizer while access was Pending.
-- Published reference values in the config are T1 = 74.84 and T2 = 74.61, but the exact paper-row provenance remains provisional pending an archived row capture.
+The reproducible target environment is WSL2/Ubuntu, Python 3.11.11, PyTorch
+2.5.1, and CUDA 12.1 runtime. The Conda environment is isolated as `neurochunk`.
 
-**Do not claim that FC200 has been reproduced successfully yet.** Resolve/review the retrieval duplicate issue, gated tokenizer access, smoke traces, and reference-row provenance first.
+```bash
+conda env create -f environment.yml
+conda activate neurochunk
+python scripts/phase0_environment.py
+pytest -q
+```
 
-## Run on Kaggle
+Do not install a separate CUDA Toolkit solely for PyTorch. Confirm that the
+NVIDIA driver is visible inside WSL with `nvidia-smi`. The assistant's build
+container is not a substitute for testing the user's GPU.
 
-1. Upload `NeuroChunk_Kaggle_Ready_v2.zip` as a Kaggle Dataset and attach it as an Input.
-2. Import `notebooks/NeuroChunk_FC200_Reproduction.ipynb` as a Kaggle Notebook.
-3. Attach the authorized HiCBench archive as a separate Input, or allow the configured download fallback.
-4. Enable Internet and a GPU accelerator.
-5. After the Hugging Face gated request is approved, add a Kaggle Secret named `HF_TOKEN` for the same Hugging Face account.
-6. Run with `RUN_FULL_EVAL = False`. Cell 2 checks actual access to `config.json` before cloning, installing the main dependencies, or building retrieval.
-7. Inspect both T1/T2 smoke traces before manually setting `RUN_FULL_EVAL = True`.
+## Recover and verify model artifacts
 
-See `README_AR.md` and `docs/REPRODUCTION_PROTOCOL.md`.
+The checkpoint source is a private Hugging Face **dataset** repository pinned
+to revision `79ac902aaffc3680744c865c691abb41efba67ac`. Do not use `main` or
+substitute pilot weights.
 
-## Data and credentials
+```bash
+export HF_TOKEN="<read-only Hugging Face token>"
+python scripts/hf_checkpoint_inventory.py
+python scripts/hf_checkpoint_inventory.py --download
+```
 
-Raw HiCBench QA/document files, embeddings, FAISS indexes, model weights, Kaggle credentials, and Hugging Face tokens are intentionally excluded. Do not commit them.
+The inventory downloads only the configured six source files: three full
+Epoch-5 checkpoint sources and their matching train calibration reports. The
+GRU source is a ZIP; the expected member is extracted as a derived local copy.
 
-## Upstream and references
+Locate the exact BGE-M3 Hugging Face cache snapshot (do not download it
+automatically):
 
-- Upstream implementation: https://github.com/TencentCloudADP/hichunk
-- Reference paper: https://aclanthology.org/2026.acl-long.1372.pdf
+```bash
+REV=5617a9f61b028005a4858fdac845db406aefb181
+export NEUROCHUNK_BGE_PATH="$HOME/.cache/huggingface/hub/models--BAAI--bge-m3/snapshots/$REV"
+python scripts/phase1_artifact_audit.py
+```
 
-## License
+The Phase 1 audit checks checkpoint/config/provenance/calibration fingerprints,
+strict state loading, deterministic CPU forwards, BGE-M3 structure, and exact
+Hugging Face cache/blob provenance. `strict=True` is compatibility evidence;
+it does not by itself prove equivalence to the original training implementation.
 
-No project license has been selected. Keep the repository private until a license is chosen and third-party redistribution rights are confirmed.
+## Phase 2 — one-document smoke test
+
+Before running, provide the authorized HiCBench archive and a successful
+source-integrity report at `reports/hicbench_source_integrity_audit.json`.
+The report must cover 130 documents, 1,200 questions (T1=659, T2=541), and
+zero unaligned non-empty evidence strings.
+
+```bash
+python scripts/phase2_real_data_smoke.py \
+  --project-root . \
+  --archive /path/to/HiCBench_forensic_bundle.zip \
+  --phase1-report reports/phase1_artifact_audit.json \
+  --source-audit reports/hicbench_source_integrity_audit.json \
+  --device cpu \
+  --engineering-preview
+```
+
+`--engineering-preview` is accepted only for the exact previously audited
+bundle and source-audit report hashes embedded in the script. It is not a
+benchmark run. The non-preview path additionally requires the original archive
+SHA256 gate. Outputs are written under `reports/` and are gitignored.
+
+## Chunk and retrieval engineering previews
+
+After a smoke run, the raw chunk preview can be built from the saved predictions:
+
+```bash
+python scripts/build_chunk_preview.py \
+  --summary /path/to/engineering-preview/summary.json \
+  --archive /path/to/HiCBench_forensic_bundle.zip
+```
+
+The one-document retrieval path is split into two commands:
+
+```bash
+python scripts/retrieval_preview.py --summary /path/to/chunk-preview/summary.json
+python scripts/evaluate_retrieval_preview.py --summary /path/to/retrieval-preview/summary.json
+```
+
+These tools preserve full source text, verify hashes, split long chunks into
+non-overlapping BGE windows, use CPU FAISS `IndexFlatIP`, and pack complete
+chunks without truncation. They are engineering diagnostics, not FC200 scores.
+
+## Full-dataset engineering preview
+
+The resumable runner processes the 130-document / 1,200-question corpus and
+writes document/question caches plus per-model indexes and summaries:
+
+```bash
+python scripts/full_dataset_preview.py \
+  --archive /path/to/HiCBench_forensic_bundle.zip \
+  --output reports/full_dataset_preview_v1
+```
+
+It uses global cross-document retrieval and BGE-M3 token counting for the
+preview context budget. The archived FC200 protocol records per-document
+retrieval and a Llama tokenizer for the 4096-token context budget. These are
+material differences, so this runner sets `benchmark_eligible: false`. Do not
+compare its Evidence Recall directly with published FC200 values.
+
+Post-run analysis reads saved outputs only:
+
+```bash
+python scripts/analyze_full_dataset_preview.py --root reports/full_dataset_preview_v1
+python scripts/document_cluster_bootstrap.py \
+  --input reports/full_dataset_preview_v1/analysis/per_question_comparison.csv
+```
+
+## Tests
+
+```bash
+pytest -q
+python -m compileall -q src scripts tests
+```
+
+Tests use synthetic fixtures. They do not download models or datasets and do
+not replace an end-to-end run on the target workstation.
+
+## Data, privacy, and licensing
+
+Raw HiCBench data, evidence text, checkpoints, BGE-M3 weights, embeddings,
+FAISS indexes, and generated retrieval caches must remain outside Git. See
+[`DATASET_POLICY.md`](DATASET_POLICY.md), [`LICENSE_STATUS.md`](LICENSE_STATUS.md),
+and [`NOTICE.md`](NOTICE.md). The repository does not grant third-party data
+or model rights.
+
+## Citation and benchmark claims
+
+Cite the original NeuroChunk notebook, the relevant model/checkpoint sources,
+BGE-M3, HiCBench, and the FC200/HiChunk reference when publishing results.
+Only claim FC200 reproduction after the exact dataset, context builder,
+per-document retrieval scope, tokenizer revision, top-k, and official metric
+are verified against the frozen protocol.

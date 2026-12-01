@@ -1,34 +1,162 @@
-# Secrets
-.env
-.env.*
-kaggle.json
-*token*
-*secret*
+# NeuroChunk — Git ignore rules
+# Keep source code, configs, documentation, tests, and curated aggregate reports.
 
-# Benchmark data and derived artifacts
-dataset/
-data/
-*.zip
-*.jsonl
-*.pkl
-*.faiss
-*.index
-*.pt
-*.bin
-*.safetensors
-embeddings/
-models/
-cache/
-runs/
-results/
-outputs/
-logs/
-
-# Python / notebook runtime
+# -------------------------
+# Python / test artifacts
+# -------------------------
 __pycache__/
 *.py[cod]
+*$py.class
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+.pytype/
+.pyre/
+
+# -------------------------
+# Local environments
+# -------------------------
+.venv/
+venv/
+env/
+ENV/
+conda-env/
+.python-version.local
+
+# -------------------------
+# Secrets and local settings
+# -------------------------
+.env
+.env.*
+!.env.example
+!.env.template
+secrets/
+credentials/
+*.pem
+*.key
+
+# -------------------------
+# Hugging Face / model caches
+# -------------------------
+.cache/
+.cache/huggingface/
+huggingface/
+**/.cache/huggingface/
+**/models--BAAI--bge-m3/
+**/snapshots/
+
+# Large model/checkpoint files — do not commit model weights
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.onnx
+
+# -------------------------
+# Datasets and downloaded archives
+# -------------------------
+data/raw/
+datasets/
+**/HiCBench_forensic_bundle.zip
+**/HiCBench_forensic_results_and_audit_fix.zip
+*.zip
+*.7z
+*.rar
+*.tar
+*.tar.gz
+*.tgz
+
+# -------------------------
+# Generated binary indexes / embedding caches
+# -------------------------
+*.faiss
+*.index
+*.npy
+*.npz
+*.pkl
+*.pickle
+*.joblib
+
+# -------------------------
+# Generated run outputs
+# Keep small, curated summary JSON/CSV reports.
+# Ignore detailed per-question and intermediate artifacts.
+# -------------------------
+outputs/
+tmp/
+temp/
+logs/
+*.log
+
+artifacts/**/cache/
+artifacts/**/embeddings/
+artifacts/**/indexes/
+artifacts/**/predictions_*.json
+reports/**/questions/
+reports/**/indexes/
+reports/**/metadata/
+reports/**/embeddings/
+reports/**/cache/
+reports/**/chunks/
+reports/**/predictions_*.json
+reports/**/per_question*.jsonl
+reports/**/per_question*.csv
+
+# -------------------------
+# Notebook / editor / OS noise
+# -------------------------
 .ipynb_checkpoints/
+.vscode/
+.idea/
 .DS_Store
-__MACOSX/
-._*
+Thumbs.db
+desktop.ini
+
+# ==========================================
+# Full Dataset Preview - generated artifacts
+# ==========================================
+
+# Ignore per-document generated outputs
+/reports/full_dataset_preview_v1/documents/
+
+# Ignore individual question records
+/reports/full_dataset_preview_v1/questions/
+
+# Ignore generated intermediate files
+/reports/full_dataset_preview_v1/*_chunks.json
+/reports/full_dataset_preview_v1/*_windows.json
+
+# Ignore detailed per-question evaluation files
+/reports/full_dataset_preview_v1/*_per_question.json
+/reports/full_dataset_preview_v1/*_per_question.jsonl
+/reports/full_dataset_preview_v1/*_per_question.csv
+
+# Ignore runtime lock
+/reports/full_dataset_preview_v1/run.lock
+
+# ==========================================
+# Final NeuroChunk Release Filtering
+# ==========================================
+
+# Engineering previews: generated intermediate data
+/reports/engineering_preview/
+
+# Root-level machine-specific audit reports
+/reports/*.json
+
+# Full dataset run configuration
+/reports/full_dataset_preview_v1/config.json
+
+# Per-question diagnostic exports
+/reports/full_dataset_preview_v1/analysis/worst_50_questions.csv
+/reports/full_dataset_preview_v1/analysis/per_question_comparison.csv
+
+
+# Local machine-specific configuration
+/configs/local.yaml

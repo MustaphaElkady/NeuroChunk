@@ -1,0 +1,147 @@
+{
+  "status": "DOCUMENT_CLUSTER_BOOTSTRAP_COMPLETED",
+  "input_csv": "reports/full_dataset_preview_v1/analysis/per_question_comparison.csv",
+  "question_count": 1200,
+  "document_cluster_count": 130,
+  "bootstrap_replicates": 10000,
+  "seed": 20261202,
+  "results": {
+    "all_questions": {
+      "alif_vs_lif": {
+        "left_model": "ALIF",
+        "right_model": "LIF",
+        "estimand": "question-weighted mean paired recall difference (percentage points)",
+        "questions": 1200,
+        "documents_clusters": 130,
+        "observed_mean_difference_pct_points": 4.20817403315073,
+        "question_level_wins_ties_losses": {
+          "ALIF": 433,
+          "ties": 431,
+          "LIF": 336
+        },
+        "document_cluster_bootstrap_95pct_ci_pct_points": {
+          "lower": 1.5438976711831982,
+          "upper": 7.095572202058646
+        },
+        "bootstrap_replicates": 10000,
+        "bootstrap_seed": 20261202,
+        "bootstrap_method": "Resample documents with replacement; retain all questions in each selected document; calculate pooled question-weighted paired mean",
+        "ci_excludes_zero": true
+      },
+      "alif_vs_gru": {
+        "left_model": "ALIF",
+        "right_model": "GRU",
+        "estimand": "question-weighted mean paired recall difference (percentage points)",
+        "questions": 1200,
+        "documents_clusters": 130,
+        "observed_mean_difference_pct_points": 14.326711032622155,
+        "question_level_wins_ties_losses": {
+          "ALIF": 537,
+          "ties": 322,
+          "GRU": 341
+        },
+        "document_cluster_bootstrap_95pct_ci_pct_points": {
+          "lower": 8.912133994274742,
+          "upper": 20.1516405668765
+        },
+        "bootstrap_replicates": 10000,
+        "bootstrap_seed": 20261203,
+        "bootstrap_method": "Resample documents with replacement; retain all questions in each selected document; calculate pooled question-weighted paired mean",
+        "ci_excludes_zero": true
+      },
+      "lif_vs_gru": {
+        "left_model": "LIF",
+        "right_model": "GRU",
+        "estimand": "question-weighted mean paired recall difference (percentage points)",
+        "questions": 1200,
+        "documents_clusters": 130,
+        "observed_mean_difference_pct_points": 10.118536999471418,
+        "question_level_wins_ties_losses": {
+          "LIF": 462,
+          "ties": 408,
+          "GRU": 330
+        },
+        "document_cluster_bootstrap_95pct_ci_pct_points": {
+          "lower": 5.0085217925201,
+          "upper": 15.37920967989202
+        },
+        "bootstrap_replicates": 10000,
+        "bootstrap_seed": 20261204,
+        "bootstrap_method": "Resample documents with replacement; retain all questions in each selected document; calculate pooled question-weighted paired mean",
+        "ci_excludes_zero": true
+      }
+    },
+    "excluding_questions_with_empty_normalized_evidence": {
+      "alif_vs_lif": {
+        "left_model": "ALIF",
+        "right_model": "LIF",
+        "estimand": "question-weighted mean paired recall difference (percentage points)",
+        "questions": 1170,
+        "documents_clusters": 129,
+        "observed_mean_difference_pct_points": 4.385885654657948,
+        "question_level_wins_ties_losses": {
+          "ALIF": 420,
+          "ties": 425,
+          "LIF": 325
+        },
+        "document_cluster_bootstrap_95pct_ci_pct_points": {
+          "lower": 1.651905244224679,
+          "upper": 7.27019928315902
+        },
+        "bootstrap_replicates": 10000,
+        "bootstrap_seed": 20261302,
+        "bootstrap_method": "Resample documents with replacement; retain all questions in each selected document; calculate pooled question-weighted paired mean",
+        "ci_excludes_zero": true
+      },
+      "alif_vs_gru": {
+        "left_model": "ALIF",
+        "right_model": "GRU",
+        "estimand": "question-weighted mean paired recall difference (percentage points)",
+        "questions": 1170,
+        "documents_clusters": 129,
+        "observed_mean_difference_pct_points": 14.426527777288426,
+        "question_level_wins_ties_losses": {
+          "ALIF": 520,
+          "ties": 318,
+          "GRU": 332
+        },
+        "document_cluster_bootstrap_95pct_ci_pct_points": {
+          "lower": 9.027322271019365,
+          "upper": 20.116232884673884
+        },
+        "bootstrap_replicates": 10000,
+        "bootstrap_seed": 20261303,
+        "bootstrap_method": "Resample documents with replacement; retain all questions in each selected document; calculate pooled question-weighted paired mean",
+        "ci_excludes_zero": true
+      },
+      "lif_vs_gru": {
+        "left_model": "LIF",
+        "right_model": "GRU",
+        "estimand": "question-weighted mean paired recall difference (percentage points)",
+        "questions": 1170,
+        "documents_clusters": 129,
+        "observed_mean_difference_pct_points": 10.040642122630473,
+        "question_level_wins_ties_losses": {
+          "LIF": 446,
+          "ties": 403,
+          "GRU": 321
+        },
+        "document_cluster_bootstrap_95pct_ci_pct_points": {
+          "lower": 4.843302520417608,
+          "upper": 15.354612836286234
+        },
+        "bootstrap_replicates": 10000,
+        "bootstrap_seed": 20261304,
+        "bootstrap_method": "Resample documents with replacement; retain all questions in each selected document; calculate pooled question-weighted paired mean",
+        "ci_excludes_zero": true
+      }
+    }
+  },
+  "interpretation": [
+    "This is a sensitivity analysis that accounts for questions clustered within documents.",
+    "The estimand remains the question-weighted mean paired recall difference.",
+    "A 95% cluster-bootstrap interval excluding zero supports a nonzero mean difference under this resampling design.",
+    "This does not resolve dataset provenance, original-notebook equivalence, benchmark protocol, or other sources of bias.",
+    "No inference, embedding, checkpoint loading, or modification of source results is performed."
+  ]
+}

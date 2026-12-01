@@ -1,0 +1,13 @@
+{
+  "inputs": {
+    "checkpoint_sha256": "179ce5eac0559df44a764155157a1c73823341521fa880b33c24ef55986f5c8e",
+    "embedding_manifest_sha256": "b457662bdd1193d8c06542b2073c9996ed7a7c2cf46c245931ea3ef840a3febf",
+    "train_sha256": "bafca27fed64ab697a73485638bed9f0bc063341c83978b738db3ea574ff3ed1"
+  },
+  "split": "train",
+  "seed": 0,
+  "epoch": 5,
+  "threshold": 0.5874912738800049,
+  "training_f1": 0.713874129518901,
+  "selection": "maximum pooled training F1; highest threshold on ties"
+}
